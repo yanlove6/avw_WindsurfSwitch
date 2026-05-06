@@ -10,7 +10,23 @@ Windsurf / VS Code 扩展版账号管理工具，基于 [liubao-cn/avw](https://
 
 已实现并通过真实 Auth1 测试：
 
+- Auth1 Token 导入
+- 新版 `WindsurfPostAuth` protobuf 协议
+- `GetCurrentUser` 账号信息反查
+- 本地账号存储
+- 敏感 Token 使用 VS Code `SecretStorage`
+- `GetPlanStatus` 额度刷新
+- 账号卡片展示
+- `windsurf://` 登录回调切号基础链路
+- VSIX 编译与打包
 
+暂未开放：
+
+- Session Token 作为导入入口
+- Seamless Patch 写入 / 还原
+- Pro 注入
+- Analytics 独立面板
+- 机器 ID 重置
 
 ## 功能
 
@@ -32,7 +48,7 @@ GetCurrentUser
 保存账号
 ```
 
-
+当前不支持把 `devin-session-token$...` 作为用户输入导入。
 
 ### 额度刷新
 
@@ -154,3 +170,4 @@ src/
 ## License
 
 MIT
+
