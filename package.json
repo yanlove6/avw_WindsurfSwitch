@@ -1,0 +1,78 @@
+{
+  "name": "avw-windsurf-switch",
+  "displayName": "AVW Windsurf Switch",
+  "description": "Windsurf account manager VSIX based on AVW business logic.",
+  "version": "0.1.2",
+  "publisher": "avw",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liubao-cn/avw"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "avwSwitch",
+          "title": "Windsurf Switch",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "avwSwitch": [
+        {
+          "type": "webview",
+          "id": "avwSwitch.accountPanel",
+          "name": "Windsurf 账号管理",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "avw.refreshPanel",
+        "title": "刷新面板",
+        "category": "AVW Windsurf",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "avw.importAuth1",
+        "title": "导入 Auth1",
+        "category": "AVW Windsurf",
+        "icon": "$(shield)"
+      }
+    ],
+    "configuration": {
+      "title": "AVW Windsurf Switch",
+      "properties": {
+        "avw.refreshOnSwitch": {
+          "type": "boolean",
+          "default": false,
+          "description": "切换账号后是否刷新窗口。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "npm run compile",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.15.0",
+    "typescript": "^5.0.0"
+  }
+}
