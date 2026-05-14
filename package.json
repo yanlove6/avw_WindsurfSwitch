@@ -49,6 +49,38 @@
         "title": "导入 Auth1",
         "category": "AVW Windsurf",
         "icon": "$(shield)"
+      },
+      {
+        "command": "avw.switchNextAccount",
+        "title": "切换到下一个账号",
+        "category": "AVW Windsurf"
+      },
+      {
+        "command": "avw.switchPrevAccount",
+        "title": "切换到上一个账号",
+        "category": "AVW Windsurf"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "avw.switchNextAccount",
+        "key": "ctrl+alt+=",
+        "mac": "cmd+alt+="
+      },
+      {
+        "command": "avw.switchNextAccount",
+        "key": "ctrl+alt+numpad_add",
+        "mac": "cmd+alt+numpad_add"
+      },
+      {
+        "command": "avw.switchPrevAccount",
+        "key": "ctrl+alt+-",
+        "mac": "cmd+alt+-"
+      },
+      {
+        "command": "avw.switchPrevAccount",
+        "key": "ctrl+alt+numpad_subtract",
+        "mac": "cmd+alt+numpad_subtract"
       }
     ],
     "configuration": {

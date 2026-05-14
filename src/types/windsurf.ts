@@ -33,6 +33,7 @@ export interface AvwAccount {
   creditsUpdatedAt?: string | null;
   createdAt: string;
   updatedAt: string;
+  favorite?: boolean;
 }
 
 export interface WindsurfOrg {
