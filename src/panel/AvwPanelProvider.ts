@@ -195,22 +195,22 @@ export class AvwPanelProvider implements vscode.WebviewViewProvider {
     }
     try {
       const emailPrefix = email.split('@')[0];
-      this.outputChannel.appendLine(`[AVW] Logging in ${emailPrefix} via Firebase...`);
+      this.outputChannel.appendLine(`[AVW] Logging in ${emailPrefix} via Devin Auth...`);
       
-      // 使用 FirebaseAuthService 进行 Firebase 登录
-      const firebaseResult = await this.firebaseAuth.signInWithEmailAndPassword(email, password);
+      // 使用 Devin Auth 登录（直接返回 auth1Token）
+      const devinResult = await this.firebaseAuth.signInWithEmailAndPassword(email, password);
       
-      if (!firebaseResult.success || !firebaseResult.idToken) {
-        return { success: false, error: firebaseResult.error || 'Firebase 登录失败' };
+      if (!devinResult.success || !devinResult.auth1Token) {
+        return { success: false, error: devinResult.error || 'Devin Auth 登录失败' };
       }
 
-      this.outputChannel.appendLine(`[AVW] Firebase login successful, calling WindsurfPostAuth...`);
+      this.outputChannel.appendLine(`[AVW] Devin Auth login successful, calling WindsurfPostAuth...`);
 
-      // 使用 Firebase idToken 调用 WindsurfPostAuth 获取 auth1Token
-      const auth1Result = await this.api.postAuth(firebaseResult.idToken, '');
+      // 使用 auth1Token 调用 WindsurfPostAuth 获取 sessionToken
+      const postAuthResult = await this.api.postAuth(devinResult.auth1Token, '');
       
-      if (!auth1Result.success || !auth1Result.auth1Token) {
-        return { success: false, error: auth1Result.error || 'Windsurf 认证失败' };
+      if (!postAuthResult.success) {
+        return { success: false, error: postAuthResult.error || 'Windsurf 认证失败' };
       }
 
       if (saveAccount) {
@@ -218,10 +218,10 @@ export class AvwPanelProvider implements vscode.WebviewViewProvider {
           id: Date.now().toString(),
           email,
           name: emailPrefix,
-          authToken: auth1Result.auth1Token,
-          sessionToken: auth1Result.sessionToken,
-          devinAccountId: auth1Result.accountId,
-          devinPrimaryOrgId: auth1Result.primaryOrgId,
+          authToken: devinResult.auth1Token,
+          sessionToken: postAuthResult.sessionToken,
+          devinAccountId: postAuthResult.accountId,
+          devinPrimaryOrgId: postAuthResult.primaryOrgId,
           authProvider: 'auth1',
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
